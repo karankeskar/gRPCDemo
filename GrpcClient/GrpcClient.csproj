@@ -19,5 +19,8 @@
   <ItemGroup>
     <Protobuf Include="Protos\greet.proto" GrpcServices="Client" />
   </ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="Protos\customers.proto" GrpcServices="Client" />
+  </ItemGroup>
 
 </Project>
