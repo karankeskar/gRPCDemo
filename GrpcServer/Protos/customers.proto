@@ -4,7 +4,7 @@ option csharp_namespace = "GrpcServer";
 
 service Customer{
     rpc GetCustomerInfo(CustomerLookupModel) returns (CustomerModel);
-    rpc GetNewCustomers(NewCustomerRequest) returns(stream CustomerModel);
+    rpc GetNewCustomers(NewCustomerRequest) returns(stream CustomerModel); // it returns an array of Customer Model, a stream is a set sends the data chunk by chunk
 }
 
 message NewCustomerRequest{

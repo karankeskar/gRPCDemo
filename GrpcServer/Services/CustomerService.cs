@@ -29,6 +29,47 @@ namespace GrpcServer.Services
             }
             return Task.FromResult(output);
         }
+
+        public override async Task GetNewCustomers(
+            NewCustomerRequest request, 
+            IServerStreamWriter<CustomerModel> responseStream, 
+            ServerCallContext context)
+        {
+            List<CustomerModel> customers = new List<CustomerModel>
+            {
+                new CustomerModel
+                {
+                    FirstName="Karan",
+                    LastName="Keskar",
+                    EmailAddress = "karan@karankeskar.com",
+                    Age=41,
+                    IsAlive=true
+                },
+                new CustomerModel
+                {
+                    FirstName="Karan2",
+                    LastName="Keskar2",
+                    EmailAddress = "karan2@karankeskar.com",
+                    Age=41,
+                    IsAlive=true
+                },
+                new CustomerModel
+                {
+                    FirstName="Karan3",
+                    LastName="Keskar3",
+                    EmailAddress = "karan3@karankeskar.com",
+                    Age=141,
+                    IsAlive=false
+                },
+
+            };
+            
+            foreach (var cust in customers)
+            {
+                await responseStream.WriteAsync(cust); // No return value, this is a task of a type until this is complete
+            }
+        }
+    
     }
     
 }
